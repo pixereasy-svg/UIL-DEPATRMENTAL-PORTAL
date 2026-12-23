@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="University departmental portal for students"
+    />
+    <title>UIL Departmental Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell" inert>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="assets/university-logo.webp" alt="University of Ilorin crest" />
+          </div>
+          <div class="brand-copy">
+            <strong>Department Portal</strong>
+            <small>OSUN STATE POLYTHECNIC IREE (AFFL WITH UNILORIN) </small>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" type="button" data-view="dashboard">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+            </span>
+            Dashboard
+          </button>
+          <button class="nav-item" type="button" data-view="courses">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-2H6.5A.5.5 0 0 1 6 20.5V20h14v-2H4v2.5ZM8 7h8v2H8V7Zm0 4h8v2H8v-2Z"/></svg>
+            </span>
+            My Courses
+          </button>
+          <button class="nav-item" type="button" data-view="assignments">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2v2h2v14H6V5h2V3Zm2 0h4v4h-4V3Zm-1 9 2 2 4-4 1.4 1.4-5.4 5.4L7.6 13.8 9 12Z"/></svg>
+            </span>
+            Assignments
+            <span class="nav-badge">3</span>
+          </button>
+          <button class="nav-item" type="button" data-view="announcements">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 11v2h3l4 4V7l-4 4H3Zm15.5-1.5c.4.9.4 4.1 0 5-.7 1.6-2 2.5-3.5 3.2V6.3c1.5.7 2.8 1.6 3.5 3.2ZM14 4.6c-1.5.8-2.8 1.6-4 2.4v10c1.2.8 2.5 1.6 4 2.4V4.6Z"/></svg>
+            </span>
+            Announcements
+          </button>
+          <button class="nav-item" type="button" data-view="schedule">
+            <span cla`ss="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V2Zm13 8H4v9h16v-9Zm0-4H4v2h16V6ZM6 12h4v3H6v-3Zm6 0h4v3h-4v-3Z"/></svg>
+            </span>
+            Schedule
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="nav-item" type="button" data-view="settings">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.07-.94l2.03-1.58-2-3.46-2.39.96a7.4 7.4 0 0 0-1.62-.94L14.75 3h-4.5l-.4 3.04c-.58.24-1.12.56-1.62.94L5.84 6l-2 3.46 2.03 1.58c-.05.31-.08.64-.08.96s.03.65.08.96l-2.03 1.58 2 3.46 2.39-.96c.5.38 1.04.7 1.62.94l.4 3.04h4.5l.4-3.04a7.4 7.4 0 0 0 1.62-.94l2.39.96 2-3.46-2.02-1.60ZM12.5 15.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
+            </span>
+            Settings
+          </button>
+          <button class="profile-card" type="button" id="profileButton">
+            <span class="avatar">AO</span>
+            <span class="profile-copy">
+              <strong>abdul </strong>
+              <small>Student</small>
+            </span>
+            <span class="profile-more" aria-hidden="true">•••</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-button" type="button" id="menuButton" aria-label="Open menu">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+          </button>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.4-1.4-4.44-4.44A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+            <input type="search" id="searchInput" placeholder="Search courses, documents..." aria-label="Search" />
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" id="notificationButton" aria-label="Notifications">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8.5 11h5a2.5 2.5 0 0 1-5 0Z"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="dashboard" id="dashboardView">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">Wednesday, 2 December</p>
+              <h1>Welcome back, Abdul</h1>
+              <p class="welcome-subtitle">Here's what's happening with your classes today.</p>
+            </div>
+            <button class="primary-button" type="button" id="viewScheduleButton">
+              <svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V2Zm13 8H4v9h16v-9ZM6 12h4v3H6v-3Z"/></svg>
+              View schedule
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM8 7h8v2H8V7Zm0 4h8v2H8v-2Z"/></svg>
+              </div>
+              <div>
+                <p>Active courses</p>
+                <strong>6</strong>
+                <small>Current semester</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon amber">
+                <svg viewBox="0 0 24 24"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2v2h2v14H6V5h2V3Zm2 0h4v4h-4V3Zm-1 9 2 2 4-4 1.4 1.4-5.4 5.4L7.6 13.8 9 12Z"/></svg>
+              </div>
+              <div>
+                <p>Assignments due</p>
+                <strong>3</strong>
+                <small>Due this week</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 4.3 4.3-1.4 1.4-5-5V7h2v5.4Z"/></svg>
+              </div>
+              <div>
+                <p>Attendance</p>
+                <strong>92%</strong>
+                <small>Up 4% this month</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon purple">
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5ZM6 11.2V16l6 3 6-3v-4.8l-6 3-6-3Z"/></svg>
+              </div>
+              <div>
+                <p>CGPA</p>
+                <strong>4.25</strong>
+                <small>Out of 5.00</small>
+              </div>
+            </article>
+          <!-- </div>           -->
+
+          <div class="content-grid">
+            <section class="panel announcements-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">Latest updates</p>
+                  <h2>Announcements</h2>
+                </div>
+                <button class="text-button" type="button" data-view-target="announcements">View all</button>
+              </div>
+              <div class="announcement-list">
+                <article class="announcement-item">
+                  <div class="announcement-date">
+                    <strong>02</strong>
+                    <span>DEC</span>
+                  </div>
+                  <div class="announcement-copy">
+                    <div class="announcement-meta">
+                      <span class="tag important">Important</span>
+                      <span>Admin Office</span>
+                    </div>
+                    <h3>Second semester examination timetable released</h3>
+                    <p>Students are advised to check the portal for the complete examination schedule.</p>
+                  </div>
+                  <button class="arrow-button" type="button" aria-label="Open announcement">›</button>
+                </article>
+                <article class="announcement-item">
+                  <div class="announcement-date">
+                    <strong>18th</strong>
+                    <span>JAN</span>
+                  </div>
+                  <div class="announcement-copy">
+                    <div class="announcement-meta">
+                      <span class="tag academic">Academic</span>
+                      <span>Dr. A. Bello</span>
+                    </div>
+                    <h3>CSC 407 project submission deadline</h3>
+                    <p>The project proposal and source code should be submitted before Friday.</p>
+                  </div>
+                  <button class="arrow-button" type="button" aria-label="Open announcement">›</button>
+                </article>
+                <article class="announcement-item">
+                  <div class="announcement-date">
+                    <strong>27</strong>
+                    <span>NOV</span>
+                  </div>
+                  <div class="announcement-copy">
+                    <div class="announcement-meta">
+                      <span class="tag general">General</span>
+                      <span>Department</span>
+                    </div>
+                    <h3>Seminar: Emerging trends in artificial intelligence</h3>
+                    <p>Join us this Thursday at the Faculty of Communication and Information Sciences.</p>
+                  </div>
+                  <button class="arrow-button" type="button" aria-label="Open announcement">›</button>
+                </article>
+              </div>
+            </section>
+
+            <aside class="panel schedule-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">Today</p>
+                  <h2>Today's Schedule</h2>
+                </div>
+                <button class="icon-button small" type="button" aria-label="More schedule options">•••</button>
+              </div>
+              <div class="schedule-list">
+                <article class="schedule-item active">
+                  <div class="schedule-time">
+                    <strong>09:00</strong>
+                    <span>AM</span>
+                  </div>
+                  <div class="schedule-details">
+                    <h3>Database Management</h3>
+                    <p>CSC 401 · LT 5</p>
+                    <span class="live-status"><i></i> In progress</span>
+                  </div>
+                </article>
+                <article class="schedule-item">
+                  <div class="schedule-time">
+                    <strong>11:30</strong>
+                    <span>AM</span>
+                  </div>
+                  <div class="schedule-details">
+                    <h3>Computer Networks</h3>
+                    <p>CSC 405 · Room 102</p>
+                  </div>
+                </article>
+                <article class="schedule-item">
+                  <div class="schedule-time">
+                    <strong>02:00</strong>
+                    <span>PM</span>
+                  </div>
+                  <div class="schedule-details">
+                    <h3>Software Engineering</h3>
+                    <p>CSC 409 · LT 3</p>
+                  </div>
+                </article>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="dashboard courses-view" id="coursesView" hidden>
+          <div class="courses-header">
+            <div>
+              <p class="eyebrow">2025/2026 · Second semester</p>
+              <h1>My Courses</h1>
+              <p class="welcome-subtitle">Manage registered courses and access your learning materials.</p>
+            </div>
+            <label class="semester-control">
+              <span>Semester</span>
+              <select id="semesterFilter">
+                <option value="Second Semester">Second Semester</option>
+                <option value="First Semester">First Semester</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="course-toolbar">
+            <div class="course-tabs" role="tablist" aria-label="Course status">
+              <button class="course-tab active" type="button" role="tab" data-status="all">All courses <span id="allCount">6</span></button>
+              <button class="course-tab" type="button" role="tab" data-status="active">Active <span id="activeCount">4</span></button>
+              <button class="course-tab" type="button" role="tab" data-status="completed">Completed <span id="completedCount">2</span></button>
+            </div>
+            <label class="course-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.4-1.4-4.44-4.44A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+              <input type="search" id="courseSearch" placeholder="Search courses" aria-label="Search courses" />
+            </label>
+          </div>
+
+          <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <section class="dashboard placeholder-view" id="placeholderView" hidden>
+          <div class="placeholder-card">
+            <div class="placeholder-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM8 7h8v2H8V7Zm0 4h8v2H8v-2Z"/></svg>
+            </div>
+            <p class="eyebrow">Portal module</p>
+            <h1 id="placeholderTitle">Courses</h1>
+            <p id="placeholderText">This section is ready to be connected to your courses and records.</p>
+          </div>
+        </section>
+        <footer class="site-footer">
+          <span>UIL Departmental Portal</span>
+          <span>© <span id="currentYear"></span> All rights reserved.</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="login-card">
+        <div class="login-brand" aria-label="UNILORIN AFFL">
+          <div class="brand-mark login-mark" aria-hidden="true">
+            <img src="assets/university-logo.webp" alt="University of Ilorin crest" />
+          </div>
+          <strong class="login-brand-name">UNILORIN AFFL</strong>
+        </div>
+        <h2 id="authTitle">Welcome back</h2>
+        <p id="authDescription">Sign in to the department portal</p>
+        <form id="loginForm" class="auth-form">
+          <label>
+            Matriculation / Staff number
+            <input type="text" id="matriculationInput" name="username" autocomplete="username" required autofocus />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" autocomplete="current-password" required />
+          </label>
+          <label>
+            Department
+            <select id="departmentSelect" name="department" required>
+              <option value="" selected disabled>Select your department</option>
+              <option value="MCR">Microbiology</option>
+              <option value="FSC">Food Science and Technology</option>
+              <option value="CPE">Computer Engineering</option>
+              <option value="MC">Mass Communication</option>
+            </select>
+          </label>
+          <button class="primary-button login-button" type="submit">Sign in</button>
+          <button class="auth-switch" id="showRegistration" type="button">Create an account</button>
+        </form>
+        <form id="registrationForm" class="auth-form" hidden>
+          <label>
+            Full name
+            <input type="text" name="fullName" autocomplete="name" required />
+          </label>
+          <label>
+            Matriculation number
+            <input type="text" id="registrationMatriculation" name="matriculation" autocomplete="username" required />
+          </label>
+          <label>
+            Department
+            <select id="registrationDepartment" name="department" required>
+              <option value="" selected disabled>Select your department</option>
+              <option value="MCR">Microbiology</option>
+              <option value="FSC">Food Science and Technology</option>
+              <option value="CPE">Computer Engineering</option>
+              <option value="MC">Mass Communication</option>
+            </select>
+          </label>
+          <label>
+            Email address
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            Phone number
+            <input type="tel" name="phone" autocomplete="tel" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="registrationPassword" name="password" autocomplete="new-password" minlength="8" required />
+          </label>
+          <label>
+            Confirm password
+            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" minlength="8" required />
+          </label>
+          <button class="primary-button login-button" type="submit">Submit registration</button>
+          <p class="form-note">Registration is a demo and does not create an account yet.</p>
+          <button class="auth-switch" id="showLogin" type="button">Already registered? Sign in</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
